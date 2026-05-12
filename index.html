@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Dream Quest POS Light — Sistema de punto de venta para food trucks, cafeterías y restaurantes en Chile. Rápido, moderno y sin complicaciones."/>
+  <meta name="theme-color" content="#00CC66"/>
+  <title>Dream Quest POS Light — El POS para tu negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:    #060608;
+      --bg2:   #0D0D12;
+      --bg3:   #141419;
+      --bd:    #1E1E2A;
+      --bd2:   #2A2A3A;
+      --tx:    #EEEEF5;
+      --tx2:   #8888AA;
+      --tx3:   #44445A;
+      --ac:    #FF4500;
+      --ac2:   #FF7040;
+      --gn:    #00CC66;
+      --gn2:   #00FF88;
+      --cy:    #00BBCC;
+      --yw:    #FFCC00;
+      --pu:    #8855FF;
+      --fo:    'Orbitron', monospace;
+      --fb:    'Barlow Condensed', sans-serif;
+      --fm:    'Barlow', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: var(--fm);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--ac); border-radius: 2px; }
+
+    /* ── GRID BACKGROUND ── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,204,102,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,204,102,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .grid-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,204,102,.08) 0%, transparent 70%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; gap: 16px;
+      padding: 0 5vw; height: 60px;
+      background: rgba(6,6,8,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bd);
+    }
+    .nav-logo {
+      font-family: var(--fo); font-size: 15px; font-weight: 700;
+      color: var(--tx); letter-spacing: .08em; text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--ac); }
+    .nav-badge {
+      font-family: var(--fb); font-size: 9px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      background: rgba(255,69,0,.12); border: 1px solid rgba(255,69,0,.3);
+      color: var(--ac2); padding: 2px 8px; border-radius: 20px;
+    }
+    .nav-links { display: flex; gap: 4px; margin-left: auto; }
+    .nav-link {
+      font-family: var(--fb); font-size: 13px; font-weight: 600;
+      color: var(--tx2); text-decoration: none; padding: 6px 14px;
+      border-radius: 6px; letter-spacing: .04em; transition: all .2s;
+    }
+    .nav-link:hover { color: var(--tx); background: var(--bd); }
+    .nav-cta {
+      padding: 7px 18px; border-radius: 6px;
+      background: var(--ac); color: #fff;
+      font-family: var(--fb); font-size: 13px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      text-decoration: none; transition: all .2s;
+      border: none; cursor: pointer;
+    }
+    .nav-cta:hover { background: var(--ac2); transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 100px 5vw 60px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--fb); font-size: 11px; font-weight: 700;
+      letter-spacing: .24em; text-transform: uppercase; color: var(--gn);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--gn);
+    }
+    .hero-title {
+      font-family: var(--fo); font-size: clamp(40px, 9vw, 90px);
+      font-weight: 900; letter-spacing: .04em; line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .hero-title .pos { color: var(--tx); }
+    .hero-title .light {
+      color: var(--ac);
+      text-shadow: 0 0 40px rgba(255,69,0,.4), 0 0 80px rgba(255,69,0,.2);
+    }
+    .hero-sub {
+      font-family: var(--fb); font-size: clamp(16px, 3vw, 22px);
+      font-weight: 400; color: var(--tx2); margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .hero-sub b { color: var(--gn); font-weight: 600; }
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 60px;
+    }
+    .btn-primary {
+      padding: 14px 32px; border-radius: 8px;
+      background: var(--ac); color: #fff;
+      font-family: var(--fb); font-size: 15px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 24px rgba(255,69,0,.3);
+    }
+    .btn-primary:hover { background: var(--ac2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,69,0,.4); }
+    .btn-secondary {
+      padding: 14px 32px; border-radius: 8px;
+      background: transparent; color: var(--tx);
+      font-family: var(--fb); font-size: 15px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--bd2); cursor: pointer;
+      transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--gn); color: var(--gn); background: rgba(0,204,102,.06); }
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+    }
+    .hstat { text-align: center; }
+    .hstat-v {
+      font-family: var(--fo); font-size: 28px; font-weight: 700;
+      color: var(--gn); display: block; line-height: 1;
+    }
+    .hstat-l {
+      font-family: var(--fb); font-size: 11px; color: var(--tx3);
+      letter-spacing: .1em; text-transform: uppercase; margin-top: 4px;
+    }
+
+    /* ── TICKER STRIP ── */
+    .ticker {
+      background: var(--ac); overflow: hidden; height: 36px;
+      display: flex; align-items: center;
+      border-top: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .ticker-inner {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: ticker 25s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--fb); font-size: 12px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: #fff; padding: 0 32px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .ticker-item::after { content: '★'; opacity: .5; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 100px 5vw;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--fb); font-size: 11px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--gn);
+      text-align: center; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--fo); font-size: clamp(26px, 5vw, 44px);
+      font-weight: 700; text-align: center; line-height: 1.15;
+      margin-bottom: 16px; letter-spacing: .03em;
+    }
+    .section-sub {
+      font-family: var(--fm); font-size: 16px; color: var(--tx2);
+      text-align: center; max-width: 520px; margin: 0 auto 56px;
+    }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feat-card {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 14px; padding: 28px 24px;
+      transition: all .25s; position: relative; overflow: hidden;
+    }
+    .feat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ac), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .feat-card:hover { border-color: var(--bd2); transform: translateY(-3px); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-ico {
+      font-size: 32px; margin-bottom: 14px; display: block;
+    }
+    .feat-title {
+      font-family: var(--fb); font-size: 17px; font-weight: 700;
+      color: var(--tx); margin-bottom: 8px; letter-spacing: .02em;
+    }
+    .feat-desc {
+      font-family: var(--fm); font-size: 14px; color: var(--tx2); line-height: 1.6;
+    }
+
+    /* ── PLANS ── */
+    .plans {
+      padding: 100px 5vw;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+    }
+    .plans-inner { max-width: 1100px; margin: 0 auto; }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin-top: 56px;
+    }
+    .plan-card {
+      background: var(--bg3);
+      border: 1px solid var(--bd);
+      border-radius: 16px; padding: 28px 24px;
+      display: flex; flex-direction: column; gap: 0;
+      position: relative; overflow: hidden;
+      transition: all .25s;
+    }
+    .plan-card:hover { transform: translateY(-4px); }
+    .plan-card.popular {
+      border-color: var(--ac);
+      background: linear-gradient(135deg, rgba(255,69,0,.06) 0%, var(--bg3) 100%);
+      box-shadow: 0 0 40px rgba(255,69,0,.12);
+    }
+    .popular-badge {
+      position: absolute; top: 14px; right: -22px;
+      background: var(--ac); color: #fff;
+      font-family: var(--fb); font-size: 9px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 4px 30px; transform: rotate(38deg);
+    }
+    .plan-tier {
+      font-family: var(--fb); font-size: 10px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .plan-price {
+      font-family: var(--fo); font-size: 32px; font-weight: 700;
+      line-height: 1; margin-bottom: 4px;
+    }
+    .plan-per {
+      font-family: var(--fm); font-size: 13px; color: var(--tx2);
+      margin-bottom: 20px;
+    }
+    .plan-divider {
+      height: 1px; background: var(--bd); margin-bottom: 18px;
+    }
+    .plan-features { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .plan-feat {
+      font-family: var(--fm); font-size: 13px; color: var(--tx2);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .plan-feat .ck { color: var(--gn); font-weight: 700; font-size: 14px; }
+    .plan-btn {
+      margin-top: 24px; padding: 11px;
+      border-radius: 8px; font-family: var(--fb); font-size: 13px;
+      font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; text-align: center;
+      transition: all .2s; border: none; display: block;
+    }
+    .plan-btn-demo {
+      background: var(--bg); color: var(--tx2);
+      border: 1px solid var(--bd2);
+    }
+    .plan-btn-demo:hover { color: var(--tx); border-color: var(--gn); }
+    .plan-btn-paid {
+      background: var(--ac); color: #fff;
+      box-shadow: 0 4px 16px rgba(255,69,0,.25);
+    }
+    .plan-btn-paid:hover { background: var(--ac2); }
+
+    /* ── HOW IT WORKS ── */
+    .how { padding: 100px 5vw; max-width: 900px; margin: 0 auto; }
+    .steps { display: flex; flex-direction: column; gap: 0; margin-top: 56px; }
+    .step {
+      display: grid; grid-template-columns: 56px 1fr;
+      gap: 20px; position: relative; padding-bottom: 36px;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step::before {
+      content: ''; position: absolute;
+      left: 27px; top: 56px; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--ac) 0%, var(--bd) 100%);
+    }
+    .step:last-child::before { display: none; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: var(--bg2); border: 2px solid var(--ac);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--fo); font-size: 18px; font-weight: 700;
+      color: var(--ac); flex-shrink: 0; position: relative; z-index: 1;
+    }
+    .step-body { padding-top: 10px; }
+    .step-title {
+      font-family: var(--fb); font-size: 18px; font-weight: 700;
+      color: var(--tx); margin-bottom: 6px; letter-spacing: .02em;
+    }
+    .step-desc {
+      font-family: var(--fm); font-size: 14px; color: var(--tx2); line-height: 1.6;
+    }
+
+    /* ── IDEAL PARA ── */
+    .ideal { padding: 80px 5vw; max-width: 1100px; margin: 0 auto; }
+    .ideal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; margin-top: 48px;
+    }
+    .ideal-card {
+      background: var(--bg2); border: 1px solid var(--bd);
+      border-radius: 12px; padding: 24px 16px;
+      text-align: center; transition: all .2s;
+    }
+    .ideal-card:hover { border-color: var(--gn); background: rgba(0,204,102,.04); }
+    .ideal-ico { font-size: 36px; margin-bottom: 10px; display: block; }
+    .ideal-name {
+      font-family: var(--fb); font-size: 14px; font-weight: 700;
+      color: var(--tx); letter-spacing: .04em;
+    }
+
+    /* ── FAQ ── */
+    .faq { padding: 80px 5vw; max-width: 720px; margin: 0 auto; }
+    .faq-list { display: flex; flex-direction: column; gap: 8px; margin-top: 48px; }
+    .faq-item {
+      background: var(--bg2); border: 1px solid var(--bd);
+      border-radius: 10px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 16px 20px; cursor: pointer;
+      font-family: var(--fb); font-size: 15px; font-weight: 700;
+      color: var(--tx); display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; user-select: none;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: var(--bg3); }
+    .faq-arrow { color: var(--ac); font-size: 18px; transition: transform .2s; flex-shrink: 0; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-a-inner {
+      padding: 0 20px 16px;
+      font-family: var(--fm); font-size: 14px; color: var(--tx2); line-height: 1.7;
+      border-top: 1px solid var(--bd);
+      padding-top: 14px;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      padding: 100px 5vw; text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(255,69,0,.06) 0%, transparent 70%);
+    }
+    .cta-final-title {
+      font-family: var(--fo); font-size: clamp(28px, 6vw, 54px);
+      font-weight: 900; letter-spacing: .04em; margin-bottom: 16px;
+    }
+    .cta-final-title span { color: var(--ac); }
+    .cta-final-sub {
+      font-family: var(--fm); font-size: 16px; color: var(--tx2);
+      max-width: 480px; margin: 0 auto 36px;
+    }
+    .cta-contact {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin-top: 20px;
+    }
+    .contact-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg2); border: 1px solid var(--bd2);
+      border-radius: 40px; padding: 10px 20px;
+      font-family: var(--fm); font-size: 14px; color: var(--tx2);
+      text-decoration: none; transition: all .2s;
+    }
+    .contact-pill:hover { border-color: var(--gn); color: var(--gn); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--bd); padding: 28px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-brand {
+      font-family: var(--fo); font-size: 13px; font-weight: 700;
+      color: var(--tx2); letter-spacing: .08em;
+    }
+    .footer-brand span { color: var(--ac); }
+    .footer-copy {
+      font-family: var(--fm); font-size: 12px; color: var(--tx3);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp .7s ease forwards; }
+    .fade-up:nth-child(1) { animation-delay: .1s; }
+    .fade-up:nth-child(2) { animation-delay: .25s; }
+    .fade-up:nth-child(3) { animation-delay: .4s; }
+    .fade-up:nth-child(4) { animation-delay: .55s; }
+
+    /* ── GLOW ACCENT ── */
+    .glow-green { color: var(--gn); text-shadow: 0 0 20px rgba(0,204,102,.5); }
+    .glow-orange { color: var(--ac); text-shadow: 0 0 20px rgba(255,69,0,.5); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .nav-links .nav-link { display: none; }
+      .hero-stats { gap: 24px; }
+      .step { grid-template-columns: 44px 1fr; gap: 14px; }
+      .step-num { width: 44px; height: 44px; font-size: 14px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    DREAM<span>QUEST</span>
+  </a>
+  <span class="nav-badge">POS Light</span>
+  <div class="nav-links">
+    <a href="#funciones" class="nav-link">Funciones</a>
+    <a href="#planes"    class="nav-link">Planes</a>
+    <a href="#como"      class="nav-link">Cómo funciona</a>
+    <a href="#faq"       class="nav-link">FAQ</a>
+  </div>
+  <a href="https://wa.me/56936574235?text=Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light" 
+     target="_blank" class="nav-cta">Probar gratis</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow fade-up">Sistema POS — Food Truck &amp; Café Edition</div>
+  <h1 class="hero-title fade-up">
+    <span class="pos">POS </span><span class="light">LIGHT</span>
+  </h1>
+  <p class="hero-sub fade-up">
+    Controla pedidos, cocina y caja desde tu celular.<br/>
+    <b>Rápido, sin internet y sin complicaciones.</b>
+  </p>
+  <div class="hero-actions fade-up">
+    <a href="https://wa.me/56936574235?text=Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light%20gratis"
+       target="_blank" class="btn-primary">
+      🚀 Probar 14 días gratis
+    </a>
+    <a href="#planes" class="btn-secondary">Ver planes →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <span class="hstat-v glow-green">100%</span>
+      <span class="hstat-l">Offline</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-v glow-orange">4</span>
+      <span class="hstat-l">Planes</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-v glow-green">0</span>
+      <span class="hstat-l">Instalación</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-v" style="color:var(--cy)">IVA 19%</span>
+      <span class="hstat-l">Chile</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Pedidos por nombre de cliente</span>
+    <span class="ticker-item">Pantalla de cocina digital</span>
+    <span class="ticker-item">División de cuenta</span>
+    <span class="ticker-item">Propina sugerida</span>
+    <span class="ticker-item">Turno de caja</span>
+    <span class="ticker-item">Reportes y CSV</span>
+    <span class="ticker-item">Mapa de mesas</span>
+    <span class="ticker-item">Modo offline total</span>
+    <span class="ticker-item">PWA instalable Android</span>
+    <span class="ticker-item">Pedidos por nombre de cliente</span>
+    <span class="ticker-item">Pantalla de cocina digital</span>
+    <span class="ticker-item">División de cuenta</span>
+    <span class="ticker-item">Propina sugerida</span>
+    <span class="ticker-item">Turno de caja</span>
+    <span class="ticker-item">Reportes y CSV</span>
+    <span class="ticker-item">Mapa de mesas</span>
+    <span class="ticker-item">Modo offline total</span>
+    <span class="ticker-item">PWA instalable Android</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="funciones">
+  <div class="section-label">Funcionalidades</div>
+  <h2 class="section-title">Todo lo que necesitas.<br/>Nada que no uses.</h2>
+  <p class="section-sub">Diseñado para el ritmo real de un food truck o cafetería. Sin botones de más, sin pantallas confusas.</p>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <span class="feat-ico">🧾</span>
+      <div class="feat-title">Pedidos por nombre</div>
+      <div class="feat-desc">Crea un pedido para "Ana", "Mesa terraza" o "Orden WhatsApp 5". Sin números de mesa obligatorios.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">🗺</span>
+      <div class="feat-title">Mapa del local</div>
+      <div class="feat-desc">Ve un mapa visual de tus mesas y barra. Libre, ocupada o cobrando — de un vistazo.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">🔥</span>
+      <div class="feat-title">Pantalla de cocina</div>
+      <div class="feat-desc">El cocinero ve cada pedido con sus notas. Pendiente → Cocinando → Listo. Sin papeles, sin gritos.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">✂️</span>
+      <div class="feat-title">División de cuenta</div>
+      <div class="feat-desc">Asigna productos a cada persona por nombre. Cada uno paga con su método — efectivo, tarjeta o transferencia.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">📄</span>
+      <div class="feat-title">Tickets con propina</div>
+      <div class="feat-desc">Ticket con propina sugerida (0%, 5%, 10%, 15%), ID de orden y pie "Comprobante de uso interno".</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">📊</span>
+      <div class="feat-title">Reportes y exportación</div>
+      <div class="feat-desc">Dashboard de ventas del día, historial completo y exportación a Excel CSV con un toque.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">📶</span>
+      <div class="feat-title">100% Offline</div>
+      <div class="feat-desc">Funciona sin internet desde la segunda apertura. Ideal para ferias y locales con WiFi inestable.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">💰</span>
+      <div class="feat-title">Turno de caja</div>
+      <div class="feat-desc">Abre y cierra turno con efectivo inicial. Caja esperada vs real. Backup automático al cerrar.</div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-ico">👥</span>
+      <div class="feat-title">Roles de usuario</div>
+      <div class="feat-desc">Admin, Cajero y Cocina. Cada uno ve solo lo que necesita. Login con contraseña.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="planes">
+  <div class="plans-inner">
+    <div class="section-label">Precios</div>
+    <h2 class="section-title">Elige tu plan</h2>
+    <p class="section-sub">Sin contrato de permanencia. Cancela cuando quieras. Renueva mes a mes.</p>
+    <div class="plans-grid">
+
+      <!-- DEMO -->
+      <div class="plan-card">
+        <div class="plan-tier" style="color:var(--tx3)">Demo</div>
+        <div class="plan-price" style="color:var(--tx)">GRATIS</div>
+        <div class="plan-per">14 días de prueba</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><span class="ck">✓</span> 10 pedidos activos</div>
+          <div class="plan-feat"><span class="ck">✓</span> 10 productos en carta</div>
+          <div class="plan-feat"><span class="ck">✓</span> 2 usuarios</div>
+          <div class="plan-feat"><span class="ck">✓</span> Todas las funciones incluidas</div>
+        </div>
+        <a href="https://wa.me/56936574235?text=Quiero%20probar%20el%20Demo%20de%20POS%20Light"
+           target="_blank" class="plan-btn plan-btn-demo">Probar gratis</a>
+      </div>
+
+      <!-- BÁSICO -->
+      <div class="plan-card">
+        <div class="plan-tier" style="color:var(--gn)">Básico</div>
+        <div class="plan-price" style="color:var(--gn)">$24.990</div>
+        <div class="plan-per">por mes</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><span class="ck">✓</span> 10 pedidos activos</div>
+          <div class="plan-feat"><span class="ck">✓</span> 10 productos en carta</div>
+          <div class="plan-feat"><span class="ck">✓</span> 2 usuarios</div>
+          <div class="plan-feat"><span class="ck">✓</span> Ideal para puesto pequeño</div>
+        </div>
+        <a href="https://wa.me/56936574235?text=Quiero%20el%20Plan%20Basico%20de%20POS%20Light"
+           target="_blank" class="plan-btn plan-btn-paid">Contratar</a>
+      </div>
+
+      <!-- ESTÁNDAR -->
+      <div class="plan-card">
+        <div class="plan-tier" style="color:var(--cy)">Estándar</div>
+        <div class="plan-price" style="color:var(--cy)">$29.990</div>
+        <div class="plan-per">por mes</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><span class="ck">✓</span> 30 pedidos activos</div>
+          <div class="plan-feat"><span class="ck">✓</span> 20 productos en carta</div>
+          <div class="plan-feat"><span class="ck">✓</span> 6 usuarios / meseros</div>
+          <div class="plan-feat"><span class="ck">✓</span> Food truck o café</div>
+        </div>
+        <a href="https://wa.me/56936574235?text=Quiero%20el%20Plan%20Estandar%20de%20POS%20Light"
+           target="_blank" class="plan-btn plan-btn-paid" style="background:var(--cy);box-shadow:0 4px 16px rgba(0,187,204,.25)">Contratar</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan-card popular">
+        <div class="popular-badge">Popular</div>
+        <div class="plan-tier" style="color:var(--ac)">Pro</div>
+        <div class="plan-price" style="color:var(--ac)">$49.990</div>
+        <div class="plan-per">por mes</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><span class="ck">✓</span> 50 pedidos activos</div>
+          <div class="plan-feat"><span class="ck">✓</span> 30 productos en carta</div>
+          <div class="plan-feat"><span class="ck">✓</span> 10 usuarios / meseros</div>
+          <div class="plan-feat"><span class="ck">✓</span> Soporte prioritario 24h</div>
+        </div>
+        <a href="https://wa.me/56936574235?text=Quiero%20el%20Plan%20Pro%20de%20POS%20Light"
+           target="_blank" class="plan-btn plan-btn-paid">Contratar</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como">
+  <div class="section-label">Proceso</div>
+  <h2 class="section-title">¿Cómo empiezo?</h2>
+  <p class="section-sub">Sin instalar nada. Sin tarjeta de crédito. En 5 minutos.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Escríbenos por WhatsApp</div>
+        <div class="step-desc">Al +56 9 3657 4235. Te enviamos el sistema y un código demo gratis de 14 días.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Abre el archivo en Chrome</div>
+        <div class="step-desc">Sin instalación. Descarga el archivo, ábrelo en Chrome y actívalo con el código demo.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Configura tu negocio</div>
+        <div class="step-desc">Agrega tu logo, nombre, categorías y productos. En 5 minutos está listo para vender.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">¡A vender!</div>
+        <div class="step-desc">Cuando decides quedarte, pagas el plan que necesitas y seguimos con tu negocio activo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEAL PARA -->
+<section class="ideal">
+  <div class="section-label">¿Para quién?</div>
+  <h2 class="section-title" style="text-align:center">Ideal para</h2>
+  <div class="ideal-grid">
+    <div class="ideal-card"><span class="ideal-ico">🚚</span><div class="ideal-name">Food Trucks</div></div>
+    <div class="ideal-card"><span class="ideal-ico">☕</span><div class="ideal-name">Cafeterías</div></div>
+    <div class="ideal-card"><span class="ideal-ico">🍺</span><div class="ideal-name">Bares y Pubs</div></div>
+    <div class="ideal-card"><span class="ideal-ico">🍔</span><div class="ideal-name">Locales pequeños</div></div>
+    <div class="ideal-card"><span class="ideal-ico">🎪</span><div class="ideal-name">Ferias y Eventos</div></div>
+    <div class="ideal-card"><span class="ideal-ico">🍕</span><div class="ideal-name">Restaurantes</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-label">Preguntas frecuentes</div>
+  <h2 class="section-title" style="text-align:center">FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">¿Necesito internet para usarlo? <span class="faq-arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Solo la primera vez para cargarlo. Después funciona 100% offline. Ideal para ferias sin WiFi.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">¿Se puede usar en celular? <span class="faq-arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Sí. Funciona en Chrome Android y se puede instalar como app en el escritorio del celular. Sin Play Store.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">¿Emite boletas electrónicas? <span class="faq-arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">No. Genera comprobantes de uso interno. Si necesitas DTE, debes integrarlo con un proveedor SII aparte.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">¿Se pueden perder mis datos? <span class="faq-arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Los datos viven en el navegador. El sistema incluye backup automático al cerrar turno y botón de backup manual. Te recomendamos descargarlo cada día.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">¿Puedo usarlo en varios dispositivos? <span class="faq-arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Sí, con un servidor local WiFi incluido en el paquete. Todos los dispositivos deben estar en la misma red.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">¿Qué pasa si no quiero seguir? <span class="faq-arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">No hay contrato. Simplemente no renuevas el mes siguiente y el sistema queda bloqueado. Sin cobros automáticos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="cta-final-title">¿Listo para <span>modernizar</span><br/>tu negocio?</h2>
+  <p class="cta-final-sub">14 días gratis. Sin tarjeta. Sin complicaciones. El sistema llega a tu WhatsApp en minutos.</p>
+  <a href="https://wa.me/56936574235?text=Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light%20gratis"
+     target="_blank" class="btn-primary" style="font-size:16px;padding:16px 40px">
+    🚀 Empezar ahora — gratis
+  </a>
+  <div class="cta-contact">
+    <a href="https://wa.me/56936574235" target="_blank" class="contact-pill">
+      📱 +56 9 3657 4235
+    </a>
+    <a href="mailto:dmunoz1981c@gmail.com" class="contact-pill">
+      ✉️ dmunoz1981c@gmail.com
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">DREAM<span>QUEST</span> POS LIGHT</div>
+  <div class="footer-copy">© 2026 Dream Quest — Tecnología que impulsa tu negocio</div>
+</footer>
+
+<script>
+  function toggle(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Nav shadow on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 20 ? '0 4px 32px rgba(0,0,0,.5)' : '';
+  });
+</script>
+</body>
+</html>
