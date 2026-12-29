@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin internet. Con conexión busca primero la versión nueva.
-const CACHE = 'pos-light-1.2.1'
+const CACHE = 'pos-light-1.3.0'
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
 self.addEventListener('install', (e) => {
   self.skipWaiting()
