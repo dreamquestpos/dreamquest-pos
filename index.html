@@ -6,7 +6,35 @@
   <meta name="description" content="Dream Quest POS Light — Sistema de punto de venta para food trucks, cafeterías y restaurantes en Chile. Rápido, moderno y sin complicaciones."/>
   <meta name="theme-color" content="#00CC66"/>
   <title>Dream Quest POS Light — El POS para tu negocio</title>
+  <link rel="canonical" href="https://dreamquestpos.github.io/dreamquest-pos/"/>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="es_CL"/>
+  <meta property="og:url" content="https://dreamquestpos.github.io/dreamquest-pos/"/>
+  <meta property="og:title" content="Dream Quest POS Light — El POS para tu negocio"/>
+  <meta property="og:description" content="Controla pedidos, cocina y caja desde tu celular. Para food trucks, cafeterías y restaurantes en Chile. Pruébalo 14 días gratis."/>
+  <meta property="og:image" content="https://dreamquestpos.github.io/dreamquest-pos/img/compartir.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dream Quest POS Light",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Android, Chrome",
+    "url": "https://dreamquestpos.github.io/dreamquest-pos/",
+    "description": "Controla pedidos, cocina y caja desde tu celular. Para food trucks, cafeterías y restaurantes en Chile. Pruébalo 14 días gratis.",
+    "offers": [
+      { "@type": "Offer", "name": "Básico", "price": "24990", "priceCurrency": "CLP" },
+      { "@type": "Offer", "name": "Estándar", "price": "29990", "priceCurrency": "CLP" },
+      { "@type": "Offer", "name": "Pro", "price": "49990", "priceCurrency": "CLP" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     :root {
@@ -16,8 +44,8 @@
       --bd:    #1E1E2A;
       --bd2:   #2A2A3A;
       --tx:    #EEEEF5;
-      --tx2:   #8888AA;
-      --tx3:   #44445A;
+      --tx2:   #A0A0BE;
+      --tx3:   #7E7E9A;
       --ac:    #FF4500;
       --ac2:   #FF7040;
       --gn:    #00CC66;
@@ -96,15 +124,30 @@
     }
     .nav-cta:hover { background: var(--ac2); transform: translateY(-1px); }
 
+    .nav-menu { display: none; position: relative; }
+    .nav-menu summary {
+      list-style: none; cursor: pointer; width: 44px; height: 44px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu summary span { width: 22px; height: 2px; background: var(--tx); border-radius: 1px; }
+    .nav-panel {
+      position: absolute; right: 0; top: 52px; min-width: 200px; padding: 8px;
+      background: var(--bg2); border: 1px solid var(--bd2); border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.6);
+    }
+    .nav-panel .nav-link { display: block; font-size: 16px; padding: 12px 14px; }
+
     /* ── SECTIONS ── */
     section { position: relative; z-index: 1; }
+    section[id] { scroll-margin-top: 40px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--gn2); outline-offset: 3px; }
 
     /* ── HERO ── */
     .hero {
-      min-height: 100vh;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      padding: 100px 5vw 60px;
+      padding: 120px 5vw 72px;
       text-align: center;
     }
     .hero-eyebrow {
@@ -133,7 +176,12 @@
     .hero-sub b { color: var(--gn); font-weight: 600; }
     .hero-actions {
       display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-      margin-bottom: 60px;
+      margin-bottom: 48px;
+    }
+    .hero-shot {
+      width: 100%; max-width: 980px; height: auto; display: block;
+      border: 1px solid var(--bd2); border-radius: 14px; margin-bottom: 48px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,69,0,.12);
     }
     .btn-primary {
       padding: 14px 32px; border-radius: 8px;
@@ -234,6 +282,17 @@
     .feat-desc {
       font-family: var(--fm); font-size: 14px; color: var(--tx2); line-height: 1.6;
     }
+
+    /* ── CAPTURAS ── */
+    .shots { padding: 40px 5vw 100px; max-width: 900px; margin: 0 auto; }
+    .shots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .shot { text-align: center; }
+    .shot img {
+      width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto 18px;
+      border: 1px solid var(--bd2); border-radius: 22px;
+    }
+    .shot b { display: block; font-family: var(--fb); font-size: 18px; letter-spacing: .02em; }
+    .shot span { font-size: 14px; color: var(--tx2); }
 
     /* ── PLANS ── */
     .plans {
@@ -341,7 +400,7 @@
     .ideal { padding: 80px 5vw; max-width: 1100px; margin: 0 auto; }
     .ideal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px; margin-top: 48px;
     }
     .ideal-card {
@@ -364,19 +423,15 @@
       border-radius: 10px; overflow: hidden;
     }
     .faq-q {
-      padding: 16px 20px; cursor: pointer;
-      font-family: var(--fb); font-size: 15px; font-weight: 700;
+      padding: 16px 20px; cursor: pointer; list-style: none;
+      font-family: var(--fb); font-size: 16px; font-weight: 700;
       color: var(--tx); display: flex; justify-content: space-between;
-      align-items: center; gap: 12px; user-select: none;
-      transition: background .2s;
+      align-items: center; gap: 12px; transition: background .2s;
     }
+    .faq-q::-webkit-details-marker { display: none; }
     .faq-q:hover { background: var(--bg3); }
     .faq-arrow { color: var(--ac); font-size: 18px; transition: transform .2s; flex-shrink: 0; }
-    .faq-item.open .faq-arrow { transform: rotate(45deg); }
-    .faq-a {
-      max-height: 0; overflow: hidden; transition: max-height .3s ease;
-    }
-    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-item[open] .faq-arrow { transform: rotate(45deg); }
     .faq-a-inner {
       padding: 0 20px 16px;
       font-family: var(--fm); font-size: 14px; color: var(--tx2); line-height: 1.7;
@@ -442,12 +497,27 @@
     .glow-orange { color: var(--ac); text-shadow: 0 0 20px rgba(255,69,0,.5); }
 
     /* ── MOBILE ── */
+    @media (max-width: 760px) {
+      .nav-links, .nav-badge { display: none; }
+      .nav-menu { display: block; }
+      .nav-cta { margin-left: auto; white-space: nowrap; }
+      nav { gap: 8px; }
+    }
     @media (max-width: 600px) {
-      .nav-links .nav-link { display: none; }
       .hero-stats { gap: 24px; }
+      .features, .plans, .how, .cta-final { padding-top: 72px; padding-bottom: 72px; }
+      .shots { padding-bottom: 72px; }
+      .shots-grid { gap: 14px; }
+      .ideal-grid { grid-template-columns: 1fr 1fr; }
       .step { grid-template-columns: 44px 1fr; gap: 14px; }
+      .step::before { left: 21px; top: 44px; }
       .step-num { width: 44px; height: 44px; font-size: 14px; }
       footer { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-up { animation: none; opacity: 1; }
+      .ticker-inner { animation: none; }
     }
   </style>
 </head>
@@ -467,8 +537,17 @@
     <a href="#como"      class="nav-link">Cómo funciona</a>
     <a href="#faq"       class="nav-link">FAQ</a>
   </div>
-  <a href="https://wa.me/56936574235?text=Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light" 
-     target="_blank" class="nav-cta">Probar gratis</a>
+  <a href="https://wa.me/56936574235?text=%C2%A1Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light"
+     target="_blank" rel="noopener" class="nav-cta">Probar gratis</a>
+  <details class="nav-menu">
+    <summary aria-label="Menú"><span></span><span></span><span></span></summary>
+    <div class="nav-panel">
+      <a href="#funciones" class="nav-link">Funciones</a>
+      <a href="#planes"    class="nav-link">Planes</a>
+      <a href="#como"      class="nav-link">Cómo funciona</a>
+      <a href="#faq"       class="nav-link">FAQ</a>
+    </div>
+  </details>
 </nav>
 
 <!-- HERO -->
@@ -482,12 +561,15 @@
     <b>Rápido, sin internet y sin complicaciones.</b>
   </p>
   <div class="hero-actions fade-up">
-    <a href="https://wa.me/56936574235?text=Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light%20gratis"
-       target="_blank" class="btn-primary">
+    <a href="https://wa.me/56936574235?text=%C2%A1Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light%20gratis"
+       target="_blank" rel="noopener" class="btn-primary">
       🚀 Probar 14 días gratis
     </a>
+    <a href="demo/" class="btn-secondary">Probar en línea</a>
     <a href="#planes" class="btn-secondary">Ver planes →</a>
   </div>
+  <img class="hero-shot fade-up" src="img/pedidos-tablet.webp" width="1600" height="1003"
+       alt="Pantalla de pedidos de POS Light: lista de pedidos, carta de productos y total de la Mesa 3 con IVA incluido"/>
   <div class="hero-stats">
     <div class="hstat">
       <span class="hstat-v glow-green">100%</span>
@@ -509,7 +591,7 @@
 </section>
 
 <!-- TICKER -->
-<div class="ticker">
+<div class="ticker" aria-hidden="true">
   <div class="ticker-inner">
     <span class="ticker-item">Pedidos por nombre de cliente</span>
     <span class="ticker-item">Pantalla de cocina digital</span>
@@ -586,6 +668,23 @@
   </div>
 </section>
 
+<!-- CAPTURAS -->
+<section class="shots" id="capturas">
+  <div class="section-label">Así se ve</div>
+  <h2 class="section-title">El local completo<br/>en tu bolsillo</h2>
+  <p class="section-sub">Pantallas reales del sistema en un celular, con datos de ejemplo.</p>
+  <div class="shots-grid">
+    <div class="shot">
+      <img src="img/mapa-celular.webp" width="780" height="1560" loading="lazy" alt="Mapa del local con mesas libres, ocupadas y cobrando"/>
+      <b>Mapa del local</b><span>Qué mesa está libre, ocupada o cobrando.</span>
+    </div>
+    <div class="shot">
+      <img src="img/cocina-celular.webp" width="780" height="1560" loading="lazy" alt="Pantalla de cocina con pedidos pendientes, cocinando y listos"/>
+      <b>Pantalla de cocina</b><span>Cada plato con su estado y sus notas.</span>
+    </div>
+  </div>
+</section>
+
 <!-- PLANS -->
 <section class="plans" id="planes">
   <div class="plans-inner">
@@ -607,7 +706,7 @@
           <div class="plan-feat"><span class="ck">✓</span> Todas las funciones incluidas</div>
         </div>
         <a href="https://wa.me/56936574235?text=Quiero%20probar%20el%20Demo%20de%20POS%20Light"
-           target="_blank" class="plan-btn plan-btn-demo">Probar gratis</a>
+           target="_blank" rel="noopener" class="plan-btn plan-btn-demo">Probar gratis</a>
       </div>
 
       <!-- BÁSICO -->
@@ -623,7 +722,7 @@
           <div class="plan-feat"><span class="ck">✓</span> Ideal para puesto pequeño</div>
         </div>
         <a href="https://wa.me/56936574235?text=Quiero%20el%20Plan%20Basico%20de%20POS%20Light"
-           target="_blank" class="plan-btn plan-btn-paid">Contratar</a>
+           target="_blank" rel="noopener" class="plan-btn plan-btn-paid">Contratar</a>
       </div>
 
       <!-- ESTÁNDAR -->
@@ -639,7 +738,7 @@
           <div class="plan-feat"><span class="ck">✓</span> Food truck o café</div>
         </div>
         <a href="https://wa.me/56936574235?text=Quiero%20el%20Plan%20Estandar%20de%20POS%20Light"
-           target="_blank" class="plan-btn plan-btn-paid" style="background:var(--cy);box-shadow:0 4px 16px rgba(0,187,204,.25)">Contratar</a>
+           target="_blank" rel="noopener" class="plan-btn plan-btn-paid" style="background:var(--cy);color:#04181B;box-shadow:0 4px 16px rgba(0,187,204,.25)">Contratar</a>
       </div>
 
       <!-- PRO -->
@@ -656,7 +755,7 @@
           <div class="plan-feat"><span class="ck">✓</span> Soporte prioritario 24h</div>
         </div>
         <a href="https://wa.me/56936574235?text=Quiero%20el%20Plan%20Pro%20de%20POS%20Light"
-           target="_blank" class="plan-btn plan-btn-paid">Contratar</a>
+           target="_blank" rel="noopener" class="plan-btn plan-btn-paid">Contratar</a>
       </div>
 
     </div>
@@ -673,14 +772,14 @@
       <div class="step-num">1</div>
       <div class="step-body">
         <div class="step-title">Escríbenos por WhatsApp</div>
-        <div class="step-desc">Al +56 9 3657 4235. Te enviamos el sistema y un código demo gratis de 14 días.</div>
+        <div class="step-desc">Al +56 9 3657 4235. Te enviamos el sistema con 14 días gratis.</div>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-body">
         <div class="step-title">Abre el archivo en Chrome</div>
-        <div class="step-desc">Sin instalación. Descarga el archivo, ábrelo en Chrome y actívalo con el código demo.</div>
+        <div class="step-desc">Sin instalación. Descarga el archivo, ábrelo en Chrome y toca «Probar gratis 14 días».</div>
       </div>
     </div>
     <div class="step">
@@ -719,30 +818,30 @@
   <div class="section-label">Preguntas frecuentes</div>
   <h2 class="section-title" style="text-align:center">FAQ</h2>
   <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">¿Necesito internet para usarlo? <span class="faq-arrow">+</span></div>
-      <div class="faq-a"><div class="faq-a-inner">Solo la primera vez para cargarlo. Después funciona 100% offline. Ideal para ferias sin WiFi.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">¿Se puede usar en celular? <span class="faq-arrow">+</span></div>
-      <div class="faq-a"><div class="faq-a-inner">Sí. Funciona en Chrome Android y se puede instalar como app en el escritorio del celular. Sin Play Store.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">¿Emite boletas electrónicas? <span class="faq-arrow">+</span></div>
-      <div class="faq-a"><div class="faq-a-inner">No. Genera comprobantes de uso interno. Si necesitas DTE, debes integrarlo con un proveedor SII aparte.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">¿Se pueden perder mis datos? <span class="faq-arrow">+</span></div>
-      <div class="faq-a"><div class="faq-a-inner">Los datos viven en el navegador. El sistema incluye backup automático al cerrar turno y botón de backup manual. Te recomendamos descargarlo cada día.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">¿Puedo usarlo en varios dispositivos? <span class="faq-arrow">+</span></div>
-      <div class="faq-a"><div class="faq-a-inner">Sí, con un servidor local WiFi incluido en el paquete. Todos los dispositivos deben estar en la misma red.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggle(this)">¿Qué pasa si no quiero seguir? <span class="faq-arrow">+</span></div>
-      <div class="faq-a"><div class="faq-a-inner">No hay contrato. Simplemente no renuevas el mes siguiente y el sistema queda bloqueado. Sin cobros automáticos.</div></div>
-    </div>
+    <details class="faq-item" name="faq">
+      <summary class="faq-q">¿Necesito internet para usarlo? <span class="faq-arrow" aria-hidden="true">+</span></summary>
+      <div class="faq-a-inner">Solo la primera vez para cargarlo. Después funciona 100% offline. Ideal para ferias sin WiFi.</div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary class="faq-q">¿Se puede usar en celular? <span class="faq-arrow" aria-hidden="true">+</span></summary>
+      <div class="faq-a-inner">Sí. Funciona en Chrome Android y se puede instalar como app en el escritorio del celular. Sin Play Store.</div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary class="faq-q">¿Emite boletas electrónicas? <span class="faq-arrow" aria-hidden="true">+</span></summary>
+      <div class="faq-a-inner">No. Genera comprobantes de uso interno. Si necesitas DTE, debes integrarlo con un proveedor SII aparte.</div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary class="faq-q">¿Se pueden perder mis datos? <span class="faq-arrow" aria-hidden="true">+</span></summary>
+      <div class="faq-a-inner">Los datos viven en el navegador. El sistema incluye backup automático al cerrar turno y botón de backup manual. Te recomendamos descargarlo cada día.</div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary class="faq-q">¿Puedo usarlo en varios dispositivos? <span class="faq-arrow" aria-hidden="true">+</span></summary>
+      <div class="faq-a-inner">Sí, con un servidor local WiFi incluido en el paquete. Todos los dispositivos deben estar en la misma red.</div>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary class="faq-q">¿Qué pasa si no quiero seguir? <span class="faq-arrow" aria-hidden="true">+</span></summary>
+      <div class="faq-a-inner">No hay contrato. Simplemente no renuevas el mes siguiente y el sistema queda bloqueado. Sin cobros automáticos.</div>
+    </details>
   </div>
 </section>
 
@@ -750,12 +849,12 @@
 <section class="cta-final">
   <h2 class="cta-final-title">¿Listo para <span>modernizar</span><br/>tu negocio?</h2>
   <p class="cta-final-sub">14 días gratis. Sin tarjeta. Sin complicaciones. El sistema llega a tu WhatsApp en minutos.</p>
-  <a href="https://wa.me/56936574235?text=Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light%20gratis"
-     target="_blank" class="btn-primary" style="font-size:16px;padding:16px 40px">
+  <a href="https://wa.me/56936574235?text=%C2%A1Hola!%20Quiero%20probar%20Dream%20Quest%20POS%20Light%20gratis"
+     target="_blank" rel="noopener" class="btn-primary" style="font-size:16px;padding:16px 40px">
     🚀 Empezar ahora — gratis
   </a>
   <div class="cta-contact">
-    <a href="https://wa.me/56936574235" target="_blank" class="contact-pill">
+    <a href="https://wa.me/56936574235" target="_blank" rel="noopener" class="contact-pill">
       📱 +56 9 3657 4235
     </a>
     <a href="mailto:dmunoz1981c@gmail.com" class="contact-pill">
@@ -771,20 +870,9 @@
 </footer>
 
 <script>
-  function toggle(el) {
-    const item = el.parentElement;
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-    if (!wasOpen) item.classList.add('open');
-  }
-
-  // Smooth scroll for nav links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
-    });
-  });
+  // Cierra el menú del celular al elegir una sección
+  const menu = document.querySelector('.nav-menu');
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 
   // Nav shadow on scroll
   const nav = document.querySelector('nav');
